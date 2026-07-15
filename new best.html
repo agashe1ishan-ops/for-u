@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just for You ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#2b0014,#6a0032,#c2185b,#ff4f81);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:90%;
+    max-width:380px;
+    text-align:center;
+    color:white;
+}
+
+.title{
+    font-size:30px;
+    margin-bottom:30px;
+    text-shadow:0 0 15px rgba(255,255,255,.4);
+}
+
+.card{
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:22px;
+    padding:28px;
+    font-size:22px;
+    line-height:1.6;
+    animation:fade .6s;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+button{
+    margin-top:28px;
+    width:220px;
+    max-width:90%;
+    padding:16px;
+    border:none;
+    border-radius:50px;
+    font-size:20px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(45deg,#ff2d55,#ff7aa2);
+    box-shadow:0 0 18px rgba(255,105,180,.5);
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+.finalText{
+    font-size:34px;
+    line-height:1.5;
+    animation:fade .8s;
+}
+
+.you{
+    display:block;
+    margin-top:25px;
+    font-size:55px;
+    color:#FFD54F;
+    text-shadow:0 0 20px gold;
+}
+
+.heart{
+    position:absolute;
+    color:#ff8fb3;
+    animation:float 8s linear infinite;
+    opacity:.5;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for(let i=0;i<20;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="🌹";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(20+Math.random()*25)+"px";
+    h.style.animationDuration=(5+Math.random()*6)+"s";
+    h.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+<div class="container">
+
+<h1 class="title">✨ Who Am I Talking About? ✨</h1>
+
+<div id="content">
+<button onclick="nextSlide()">🌹 Click Me 🌹</button>
+</div>
+
+</div>
+
+<script>
+
+const slides=[
+"💎 Someone with an outstanding personality and unwavering confidence.",
+
+"✨ Someone who is naturally beautiful, both inside and out.",
+
+"🏍️ Someone who loves the thrill and freedom of riding bikes.",
+
+"🔥 Someone whose aura leaves a lasting impression wherever they go.",
+
+"🎾 Someone whose favorite tennis legend is Rafael Nadal.",
+
+"⚽ Someone who proudly supports FC Barcelona.",
+
+"🗣️ Someone who is mastering English fluency with confidence and elegance."
+];
+
+let current=-1;
+
+function nextSlide(){
+
+current++;
+
+const content=document.getElementById("content");
+
+if(current<slides.length){
+
+content.innerHTML=`
+<div class="card">
+${slides[current]}
+</div>
+
+<button onclick="nextSlide()">
+${current==slides.length-1 ? "❤️ Click Me ❤️" : "Next ➜"}
+</button>
+`;
+
+}
+
+else{
+
+content.innerHTML=`
+<div class="finalText">
+🌹 And that's none other than...
+</div>
+`;
+
+setTimeout(()=>{
+content.innerHTML=`
+<div class="finalText">
+🌹 And that's none other than...
+
+<span class="you">
+❤️ YOU ❤️
+</span>
+</div>
+`;
+},1500);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
